@@ -26,6 +26,9 @@ function validateLine(line: string): string {
   if (!line.trim()) {
     throw new Error("line must not be only whitespace");
   }
+  if (line !== line.trim()) {
+    throw new Error("line must not start or end with whitespace");
+  }
   return line;
 }
 
